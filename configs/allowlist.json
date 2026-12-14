@@ -46,6 +46,18 @@
     {
       "name": "secrets-hygiene",
       "source": "Gruver87/dup-agent-skills"
+    },
+    {
+      "name": "blackbox-recorder",
+      "source": "Gruver87/dup-agent-skills"
+    },
+    {
+      "name": "chronoforge-guard",
+      "source": "Gruver87/dup-agent-skills"
+    },
+    {
+      "name": "proofpack-sealer",
+      "source": "Gruver87/dup-agent-skills"
     }
   ]
 }
