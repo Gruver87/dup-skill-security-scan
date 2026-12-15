@@ -7,7 +7,12 @@ on:
 
 jobs:
   test:
-    runs-on: ubuntu-latest
+    name: pytest (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -20,8 +25,10 @@ jobs:
       - name: Pytest
         run: python -m pytest -q
       - name: Good pack allow
+        shell: bash
         run: python -m skill_security check-install tests/fixtures/good_pack --allowlist tests/fixtures/allowlist_test.json
       - name: Bad pack refuse
+        shell: bash
         run: |
           if python -m skill_security check-install tests/fixtures/bad_pack --allowlist tests/fixtures/allowlist_test.json; then
             echo "expected REFUSE" >&2
