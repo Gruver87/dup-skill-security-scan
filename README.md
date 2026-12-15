@@ -8,49 +8,39 @@
 
 [![ci](https://github.com/Gruver87/dup-skill-security-scan/actions/workflows/ci.yml/badge.svg)](https://github.com/Gruver87/dup-skill-security-scan/actions/workflows/ci.yml)
 
-**Org:** [DUP Labs](https://github.com/Gruver87) · **Author:** Uladzimir Dabranski  
-**Version:** `0.1.0` · Fail-closed **scanner + allowlist** for Agent Skills installs
+**Статическая проверка пакетов Agent Skills (`SKILL.md`) по allowlist и контрольным суммам перед установкой в Cursor / `.agents`.**
 
-Supply-chain gate for any Agent Skills pack (not crypto-specific): heuristics +
-allowlist before install into Cursor / `.agents`.
+## Что делает
 
-Before installing skills into Cursor / `.agents`, run this gate.
+- Сканирует pack эвристиками (подозрительные паттерны в skill-файлах).
+- Сверяет имена/хэши с [`configs/allowlist.json`](configs/allowlist.json).
+- `check-install`: exit `0` = ALLOW · `1` = REFUSE.
 
-| Related | Role |
-|---------|------|
-| [`dup-agent-skills`](https://github.com/Gruver87/dup-agent-skills) | Trusted pack (allowlisted) |
-| [`dup-skills-eval`](https://github.com/Gruver87/dup-skills-eval) | Static + honesty eval |
-| [`dup-evidence-graph`](https://github.com/Gruver87/dup-evidence-graph) | Evidence claim map |
+## Установка
 
-## Quick demo
+```bash
+python -m pip install -e ".[dev]"
+```
+
+## Быстрый старт
 
 ```bash
 make demo
 # scans tests/fixtures/good_pack with --skip-allowlist
-```
 
-## Install
-
-```bash
-python -m pip install -e ".[dev]"
-make test   # or: .\scripts\test_all.ps1
-```
-
-## CLI
-
-```bash
 python -m skill_security scan ../dup-agent-skills
-python -m skill_security check-install ../dup-agent-skills
 python -m skill_security hashes ../dup-agent-skills
+python -m skill_security check-install ../dup-agent-skills
 ```
-
-`check-install` exit `0` = ALLOW · `1` = REFUSE.
 
 ## Allowlist
 
-Edit [`configs/allowlist.json`](configs/allowlist.json). Optional `sha256` pins per skill
-(from `hashes` command). Unknown skills are denied.
+Правь [`configs/allowlist.json`](configs/allowlist.json). Опциональные `sha256` pins — из команды `hashes`. Неизвестные skills отклоняются.
+
+Доверенный pack: [`dup-agent-skills`](https://github.com/Gruver87/dup-agent-skills).
 
 ## License
 
 MIT — [`LICENSE`](LICENSE).
+
+Author: **Uladzimir Dabranski (D.U.P.)** · Org: **DUP Labs** · **v0.1.1**

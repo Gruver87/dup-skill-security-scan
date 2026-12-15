@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-__version__ = "0.1.0"
+__version__ = "0.1.1"
 
 from skill_security.models import Finding, ScanReport, Severity
 from skill_security.scanner import scan_pack, scan_skill_dir
