@@ -6,23 +6,25 @@
 
 # DUP Skill Security Scan
 
+**English** · [Русский](README.ru.md)
+
 [![ci](https://github.com/Gruver87/dup-skill-security-scan/actions/workflows/ci.yml/badge.svg)](https://github.com/Gruver87/dup-skill-security-scan/actions/workflows/ci.yml)
 
-**Статическая проверка пакетов Agent Skills (`SKILL.md`) по allowlist и контрольным суммам перед установкой в Cursor / `.agents`.**
+**Static check of Agent Skills packs (`SKILL.md`) against an allowlist and checksums before install into Cursor / `.agents`.**
 
-## Что делает
+## What it does
 
-- Сканирует pack эвристиками (подозрительные паттерны в skill-файлах).
-- Сверяет имена/хэши с [`configs/allowlist.json`](configs/allowlist.json).
+- Scans a pack with heuristics (suspicious patterns in skill files).
+- Checks names/hashes against [`configs/allowlist.json`](configs/allowlist.json).
 - `check-install`: exit `0` = ALLOW · `1` = REFUSE.
 
-## Установка
+## Install
 
 ```bash
 python -m pip install -e ".[dev]"
 ```
 
-## Быстрый старт
+## Quick start
 
 ```bash
 make demo
@@ -35,9 +37,9 @@ python -m skill_security check-install ../dup-agent-skills
 
 ## Allowlist
 
-Правь [`configs/allowlist.json`](configs/allowlist.json). Опциональные `sha256` pins — из команды `hashes`. Неизвестные skills отклоняются.
+Edit [`configs/allowlist.json`](configs/allowlist.json). Optional `sha256` pins come from the `hashes` command. Unknown skills are refused.
 
-Доверенный pack: [`dup-agent-skills`](https://github.com/Gruver87/dup-agent-skills).
+Trusted pack: [`dup-agent-skills`](https://github.com/Gruver87/dup-agent-skills).
 
 ## License
 
